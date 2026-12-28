@@ -70,7 +70,11 @@ NGINX
   else
     echo "   nginx already has $DOMAIN, left as it is"
   fi
-  apt-get install -y -qq certbot python3-certbot-nginx >/dev/null
+  # Certbot from snap: self contained, so it never depends on the system Python libraries
+  if ! certbot --version >/dev/null 2>&1; then
+    command -v snap >/dev/null || apt-get install -y -qq snapd >/dev/null
+    snap install --classic certbot >/dev/null && ln -sf /snap/bin/certbot /usr/bin/certbot
+  fi
   ;;
 caddy)
   mkdir -p /etc/caddy/sites

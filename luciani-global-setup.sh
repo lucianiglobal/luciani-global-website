@@ -120,8 +120,10 @@ if systemctl is-active --quiet nginx && [ ! -d /etc/letsencrypt/live/lucianiglob
   STAMP=/var/lib/lg-certbot-last
   [ -f "$STAMP" ] && [ $(( $(date +%s) - $(cat "$STAMP") )) -lt 1800 ] && exit 0
   IP=$(curl -4 -fsS https://api.ipify.org 2>/dev/null)
-  A=$(dig +short A lucianiglobal.com @1.1.1.1 | tail -1)
-  W=$(dig +short A www.lucianiglobal.com @1.1.1.1 | tail -1)
+  # Ask the domain's own nameserver, as Let's Encrypt does, so old cached answers do not delay HTTPS
+  NS=$(dig +short NS lucianiglobal.com @1.1.1.1 | head -1)
+  A=$(dig +short A lucianiglobal.com @"${NS:-1.1.1.1}" | tail -1)
+  W=$(dig +short A www.lucianiglobal.com @"${NS:-1.1.1.1}" | tail -1)
   if [ -n "$IP" ] && [ "$A" = "$IP" ] && [ "$W" = "$IP" ]; then
     date +%s > "$STAMP"
     certbot --nginx -d lucianiglobal.com -d www.lucianiglobal.com --redirect --agree-tos -n --register-unsafely-without-email \

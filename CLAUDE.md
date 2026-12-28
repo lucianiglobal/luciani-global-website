@@ -9,9 +9,9 @@ Live at https://lucianiglobal.com
 
 ## How publishing works
 * Everything the public sees is in the `site/` folder. Nothing outside `site/` is served.
-* Commit and push to `main`. The Hetzner server (project "Luciani Global") pulls from GitHub every two minutes, so a push is live within two minutes. No build step, no deploy command.
+* Commit and push to `main`. The site lives on the Luciani Unlimited server (Hetzner project "Arcanum OS", 46.224.129.17, nginx, beside lucianiunlimited.com and Arcanum). It pulls GitHub every two minutes into `/srv/lucianiglobal`, so a push is live within two minutes. No build step, no deploy command.
 * Publish changes yourself (commit and push) once Elyes approves them. Do not ask him to run git.
-* `luciani-global-setup.sh` is the one time server setup (Caddy, automatic HTTPS, the two minute update timer). Only needed for a new server.
+* `luciani-global-setup.sh` is the one time server setup: the nginx site block, the Let's Encrypt certificate (requested by itself once DNS points at the server) and the two minute update timer (`lg-deploy.timer`). It leaves every other site on the box alone. On an empty server it installs Caddy instead.
 
 ## Files
 * `site/index.html` is the whole site: the scroll animation from the wordmark into the Earthrise, the group, the three houses, the structure, principles, the founder and correspondence. The engraved globe is drawn live from map data inside the page.
